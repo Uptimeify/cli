@@ -108,6 +108,9 @@ Do these in this order. Each step assumes the earlier ones.
 7. First tag as a prerelease, `v0.1.0-rc.1`. Run every command under "Verifying a release" against it.
    After the first image push, set the GHCR package `cli` to public and link it to the repository (a
    new package starts private). Only then cut the stable tag.
+   The stable tag may sit on the same commit as an rc tag: the workflow passes the pushed tag to
+   GoReleaser. A tag whose release run failed is never moved or reused, cut the next patch version.
+   `v0.1.0` is such a tag: it has no release, the first stable release is `v0.1.1`.
 
 ## Verifying a release
 

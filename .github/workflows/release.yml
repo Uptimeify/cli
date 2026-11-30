@@ -135,6 +135,10 @@ jobs:
       - name: goreleaser release
         run: '"$(go env GOPATH)/bin/goreleaser" release --clean'
         env:
+          # Without this GoReleaser picks one of the tags on the commit itself. With an rc tag and
+          # the stable tag on the same commit it chose the rc (v0.1.0 was built as v0.1.0-rc.3 and
+          # the rc image tag was pushed again).
+          GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Fine-grained PAT, only Uptimeify/homebrew-tap, contents: write.
           HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
