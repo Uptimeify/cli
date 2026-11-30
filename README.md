@@ -3,23 +3,25 @@
 Command line interface for [Uptimeify](https://uptimeify.io). Each operation of the public API
 is a command.
 
-Status: early development, not released. Nothing is published yet.
+Status: early releases (0.x). Commands and flags can still change between minor versions.
 
 ## Install
 
-There is no release yet. No binary, Homebrew formula, container image or hosted install script
-exists today, and the commands below will fail until the first release is published. They show what
-the commands will be. The only way to get the CLI now is to build it from source.
+Releases are on the [releases page](https://github.com/Uptimeify/cli/releases). The first stable
+release is `v0.1.1` (the tag `v0.1.0` has no release).
 
-### Homebrew (macOS, planned)
+### Homebrew (macOS)
 
     brew install --cask uptimeify/tap/uptimeify
 
-Until the binary is notarized by Apple, macOS may refuse to start it.
+The macOS binaries are signed with a Developer ID and notarized by Apple. If Homebrew answers
+`invalid 'zap' stanza`, it is too old for the cask: run `brew update` and try again.
 
-### Install script (Linux and macOS, planned)
+### Install script (Linux and macOS)
 
-The script will be served from `https://uptimeify.io/install.sh`. It installs the latest release
+    curl --proto '=https' --tlsv1.2 -fsSL https://uptimeify.io/install.sh | sh
+
+The script is served from `https://uptimeify.io/install.sh`. It installs the latest release
 (or `UPTIMEIFY_VERSION=X.Y.Z`) into `~/.local/bin` (or `UPTIMEIFY_INSTALL_DIR`), without sudo and not
 as root. It downloads over HTTPS only, checks the SHA-256 of the archive against `checksums.txt`, and
 then verifies the signature: with `cosign` if it is installed (signature of `checksums.txt`), else with
@@ -36,7 +38,7 @@ To read it before running it, instead of piping it into a shell:
 
 The same script is in this repository as [scripts/install.sh](scripts/install.sh).
 
-### Docker (planned)
+### Docker
 
     docker run --rm -e UPTIMEIFY_TOKEN ghcr.io/uptimeify/cli:X.Y.Z websites list
 
@@ -54,7 +56,7 @@ The binary is written to `bin/uptimeify`.
 
 ## Verifying a release
 
-Once releases exist, each one is signed and attested. The checksum file is signed with cosign
+Each release is signed and attested. The checksum file is signed with cosign
 (keyless, GitHub Actions identity), the image is signed the same way, and GitHub build provenance
 attestations exist for the archives and the image.
 
