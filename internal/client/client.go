@@ -17,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/uptimeify/cli/internal/clierr"
-	"github.com/uptimeify/cli/internal/sanitize"
+	"github.com/Uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/sanitize"
 )
 
 // maxBody is a variable only so tests can lower it.

@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/clierr"
 )
 
 // The server rotates the refresh token on every use and has no grace period: a refresh token that

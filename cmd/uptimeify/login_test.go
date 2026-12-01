@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/uptimeify/cli/internal/auth"
-	"github.com/uptimeify/cli/internal/client"
-	"github.com/uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/auth"
+	"github.com/Uptimeify/cli/internal/client"
+	"github.com/Uptimeify/cli/internal/clierr"
 )
 
 // testCode is the authorization code the fake server accepts.

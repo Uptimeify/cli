@@ -7,9 +7,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/uptimeify/cli/internal/auth"
-	"github.com/uptimeify/cli/internal/clierr"
-	"github.com/uptimeify/cli/internal/sanitize"
+	"github.com/Uptimeify/cli/internal/auth"
+	"github.com/Uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/sanitize"
 )
 
 func loginLong() string {

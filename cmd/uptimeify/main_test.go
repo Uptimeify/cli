@@ -17,9 +17,9 @@ import (
 	"time"
 
 	"github.com/spf13/cobra"
-	"github.com/uptimeify/cli/internal/auth"
-	"github.com/uptimeify/cli/internal/client"
-	"github.com/uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/auth"
+	"github.com/Uptimeify/cli/internal/client"
+	"github.com/Uptimeify/cli/internal/clierr"
 )
 
 func runCLI(t *testing.T, env map[string]string, args ...string) (string, string, error) {

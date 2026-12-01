@@ -1,4 +1,4 @@
-module github.com/uptimeify/cli
+module github.com/Uptimeify/cli
 
 go 1.26.11
 

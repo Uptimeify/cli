@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/clierr"
 )
 
 func newTest(t *testing.T, h http.HandlerFunc, debug *bytes.Buffer) (*Client, *httptest.Server) {

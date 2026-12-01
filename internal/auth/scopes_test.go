@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/clierr"
 )
 
 var scopeForm = regexp.MustCompile(`^api:[a-z][a-z-]*:(read|write)$`)

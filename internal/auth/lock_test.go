@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/clierr"
 )
 
 func init() { helpers["lock"] = lockHelper }

@@ -12,10 +12,10 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"github.com/uptimeify/cli/internal/clierr"
-	"github.com/uptimeify/cli/internal/gen"
-	"github.com/uptimeify/cli/internal/output"
-	"github.com/uptimeify/cli/internal/sanitize"
+	"github.com/Uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/gen"
+	"github.com/Uptimeify/cli/internal/output"
+	"github.com/Uptimeify/cli/internal/sanitize"
 )
 
 // maxRequestBody is a variable only so tests can lower it.
