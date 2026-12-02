@@ -9,8 +9,8 @@ import (
 	"testing"
 
 	"github.com/spf13/cobra"
-	"github.com/uptimeify/cli/internal/clierr"
-	"github.com/uptimeify/cli/internal/gen"
+	"github.com/Uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/gen"
 )
 
 // specOps returns "METHOD path-with-params-replaced" for every operation in the spec.

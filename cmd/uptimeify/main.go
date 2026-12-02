@@ -14,11 +14,11 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/uptimeify/cli/internal/auth"
-	"github.com/uptimeify/cli/internal/client"
-	"github.com/uptimeify/cli/internal/clierr"
-	"github.com/uptimeify/cli/internal/commands"
-	"github.com/uptimeify/cli/internal/sanitize"
+	"github.com/Uptimeify/cli/internal/auth"
+	"github.com/Uptimeify/cli/internal/client"
+	"github.com/Uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/commands"
+	"github.com/Uptimeify/cli/internal/sanitize"
 )
 
 // version is set by the release build: -ldflags "-X main.version=1.2.3".

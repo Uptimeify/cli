@@ -11,7 +11,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/uptimeify/cli/internal/gen"
+	"github.com/Uptimeify/cli/internal/gen"
 )
 
 func readOps(path string) []gen.Op {

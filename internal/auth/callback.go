@@ -15,7 +15,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/clierr"
 )
 
 // The pages the browser shows after the redirect. Fixed text: no code, no token, nothing from the

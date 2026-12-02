@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/uptimeify/cli/internal/clierr"
-	"github.com/uptimeify/cli/internal/sanitize"
+	"github.com/Uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/sanitize"
 )
 
 const (

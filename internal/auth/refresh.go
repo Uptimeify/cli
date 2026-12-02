@@ -5,9 +5,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/uptimeify/cli/internal/client"
-	"github.com/uptimeify/cli/internal/clierr"
-	"github.com/uptimeify/cli/internal/sanitize"
+	"github.com/Uptimeify/cli/internal/client"
+	"github.com/Uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/sanitize"
 )
 
 // refreshTimeout bounds the token request of a renewal, which does not follow the command's context.

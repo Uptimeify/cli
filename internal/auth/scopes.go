@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/uptimeify/cli/internal/clierr"
-	"github.com/uptimeify/cli/internal/sanitize"
+	"github.com/Uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/sanitize"
 )
 
 // AllScopes mirrors CLI_API_SCOPES in monitoring-app/shared/utils/cli-api-scopes.ts, same order.

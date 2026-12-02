@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/uptimeify/cli/internal/clierr"
+	"github.com/Uptimeify/cli/internal/clierr"
 )
 
 // fakeJWT builds an unsigned access token with the given claims. It is put together at run time,
