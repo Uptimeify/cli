@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/spf13/cobra"
 	"github.com/Uptimeify/cli/internal/client"
+	"github.com/spf13/cobra"
 )
 
 func runCVE(t *testing.T, f *fake, args ...string) (string, error) {
@@ -45,6 +45,9 @@ func TestCVEMonitorCommands(t *testing.T) {
 		{[]string{"cve-monitors", "delete", "5", "--yes"}, "DELETE", "/api/cve-monitors/5", nil, ""},
 		{[]string{"cve-monitors", "findings", "list", "5", "--states", "open,patched", "--severities", "critical"}, "GET", "/api/cve-monitors/5/findings", map[string]string{"states": "open,patched", "severities": "critical"}, ""},
 		{[]string{"cve-monitors", "findings", "update", "5", "9", "--field", "state=patched"}, "PATCH", "/api/cve-monitors/5/findings/9", nil, `{"state":"patched"}`},
+		{[]string{"cve-monitors", "quota-preview", "get", "--product-count", "12", "--monitor-id", "5"}, "GET", "/api/cve-monitors/quota-preview", map[string]string{"productCount": "12", "monitorId": "5"}, ""},
+		{[]string{"cve-suggestions", "list", "--customer-id", "3", "--per-page", "10"}, "GET", "/api/cve-suggestions", map[string]string{"customerId": "3", "perPage": "10"}, ""},
+		{[]string{"cve-suggestions", "dismiss", "--field", "customerId:=3", "--field", "productSlug=php"}, "POST", "/api/cve-suggestions/dismiss", nil, `{"customerId":3,"productSlug":"php"}`},
 		{[]string{"cve-products", "list", "--search", "nginx", "--category", "webserver"}, "GET", "/api/cve-products", map[string]string{"search": "nginx", "category": "webserver"}, ""},
 	}
 	for _, c := range cases {
@@ -69,13 +72,14 @@ func TestCVEMonitorCommands(t *testing.T) {
 }
 
 func TestCVEMonitorCreateReadsBodyFromStdin(t *testing.T) {
+	in := `{"customerId":1,"name":"x","products":[{"productSlug":"php"}]}`
 	f := &fake{res: &client.Response{Status: 201, ContentType: "application/json", Body: []byte(`{"id":1}`)}}
 	ops, _ := Ops()
 	root := &cobra.Command{Use: "uptimeify", SilenceUsage: true, SilenceErrors: true}
 	root.PersistentFlags().Bool("json", false, "")
 	var out strings.Builder
 	Register(root, ops, Deps{NewClient: func() (Doer, error) { return f, nil }, Out: &out, Err: &out,
-		In: strings.NewReader(`{"customerId":1,"name":"x","products":[{"productSlug":"php"}]}`),
+		In:    strings.NewReader(in),
 		IsTTY: func() bool { return false }, StdoutIsTTY: func() bool { return false }})
 	root.SetArgs([]string{"cve-monitors", "create", "--body", "-"})
 	root.SetOut(&out)
@@ -83,7 +87,7 @@ func TestCVEMonitorCreateReadsBodyFromStdin(t *testing.T) {
 	if err := root.Execute(); err != nil {
 		t.Fatal(err)
 	}
-	if len(f.calls) != 1 || f.calls[0].method != "POST" || !strings.Contains(f.calls[0].body, `"productSlug":"php"`) {
+	if len(f.calls) != 1 || f.calls[0].method != "POST" || f.calls[0].body != in {
 		t.Fatalf("%+v", f.calls)
 	}
 }
