@@ -814,6 +814,289 @@
  },
  {
   "name": [
+   "cve-monitors",
+   "create"
+  ],
+  "method": "POST",
+  "path": "/api/cve-monitors",
+  "id": "postApiCveMonitors",
+  "summary": "POST /api/cve-monitors",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "cve-monitors",
+   "delete"
+  ],
+  "method": "DELETE",
+  "path": "/api/cve-monitors/{id}",
+  "id": "deleteApiCveMonitorsId",
+  "summary": "DELETE /api/cve-monitors/{id}",
+  "pathParams": [
+   "id"
+  ],
+  "confirm": true
+ },
+ {
+  "name": [
+   "cve-monitors",
+   "findings",
+   "list"
+  ],
+  "method": "GET",
+  "path": "/api/cve-monitors/{id}/findings",
+  "id": "getApiCveMonitorsIdFindings",
+  "summary": "GET /api/cve-monitors/{id}/findings",
+  "pathParams": [
+   "id"
+  ],
+  "query": [
+   {
+    "name": "states",
+    "type": "string",
+    "description": "Comma-separated: open, patched, not_affected, withdrawn. Default open."
+   },
+   {
+    "name": "severities",
+    "type": "string",
+    "description": "Comma-separated: low, medium, high, critical, unknown. Default all."
+   },
+   {
+    "name": "page",
+    "type": "integer"
+   },
+   {
+    "name": "perPage",
+    "type": "integer",
+    "description": "Default 50, capped at 200."
+   }
+  ],
+  "columns": [
+   "id",
+   "state",
+   "versionCheckable",
+   "baseline",
+   "firstSeenAt",
+   "stateChangedBy",
+   "branch",
+   "version"
+  ]
+ },
+ {
+  "name": [
+   "cve-monitors",
+   "findings",
+   "update"
+  ],
+  "method": "PATCH",
+  "path": "/api/cve-monitors/{id}/findings/{findingId}",
+  "id": "patchApiCveMonitorsIdFindingsFindingId",
+  "summary": "PATCH /api/cve-monitors/{id}/findings/{findingId}",
+  "pathParams": [
+   "id",
+   "findingId"
+  ],
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "cve-monitors",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/cve-monitors/{id}",
+  "id": "getApiCveMonitorsId",
+  "summary": "GET /api/cve-monitors/{id}",
+  "pathParams": [
+   "id"
+  ]
+ },
+ {
+  "name": [
+   "cve-monitors",
+   "list"
+  ],
+  "method": "GET",
+  "path": "/api/cve-monitors",
+  "id": "getApiCveMonitors",
+  "summary": "GET /api/cve-monitors",
+  "query": [
+   {
+    "name": "organizationId",
+    "type": "integer",
+    "description": "Global admins only."
+   },
+   {
+    "name": "customerId",
+    "type": "string",
+    "description": "Customer id or public id."
+   },
+   {
+    "name": "productSlug",
+    "type": "string",
+    "description": "Only monitors that contain this product."
+   },
+   {
+    "name": "search",
+    "type": "string",
+    "description": "Monitor name or the name of one of its products."
+   },
+   {
+    "name": "statuses",
+    "type": "string",
+    "description": "Comma-separated: active, disabled."
+   },
+   {
+    "name": "page",
+    "type": "integer"
+   },
+   {
+    "name": "perPage",
+    "type": "integer",
+    "description": "Default 50, capped at 200."
+   }
+  ],
+  "columns": [
+   "id",
+   "publicId",
+   "organizationId",
+   "customerId",
+   "name",
+   "productCount",
+   "slots",
+   "status"
+  ]
+ },
+ {
+  "name": [
+   "cve-monitors",
+   "quota-preview",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/cve-monitors/quota-preview",
+  "id": "getApiCveMonitorsQuotaPreview",
+  "summary": "GET /api/cve-monitors/quota-preview",
+  "query": [
+   {
+    "name": "productCount",
+    "type": "integer",
+    "required": true,
+    "description": "Number of products the monitor would have."
+   },
+   {
+    "name": "monitorId",
+    "type": "string",
+    "description": "Existing monitor (id or public id) whose product list is being edited. Omit for a new monitor."
+   }
+  ]
+ },
+ {
+  "name": [
+   "cve-monitors",
+   "update"
+  ],
+  "method": "PATCH",
+  "path": "/api/cve-monitors/{id}",
+  "id": "patchApiCveMonitorsId",
+  "summary": "PATCH /api/cve-monitors/{id}",
+  "pathParams": [
+   "id"
+  ],
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "cve-products",
+   "list"
+  ],
+  "method": "GET",
+  "path": "/api/cve-products",
+  "id": "getApiCveProducts",
+  "summary": "GET /api/cve-products",
+  "query": [
+   {
+    "name": "search",
+    "type": "string",
+    "description": "Product or vendor name."
+   },
+   {
+    "name": "category",
+    "type": "string",
+    "description": "For example runtime, webserver, database, application, distribution."
+   },
+   {
+    "name": "page",
+    "type": "integer"
+   },
+   {
+    "name": "perPage",
+    "type": "integer",
+    "description": "Default 50, capped at 200."
+   }
+  ],
+  "columns": [
+   "slug",
+   "name",
+   "vendor",
+   "category",
+   "source",
+   "supportsVersion"
+  ]
+ },
+ {
+  "name": [
+   "cve-suggestions",
+   "dismiss"
+  ],
+  "method": "POST",
+  "path": "/api/cve-suggestions/dismiss",
+  "id": "postApiCveSuggestionsDismiss",
+  "summary": "POST /api/cve-suggestions/dismiss",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "cve-suggestions",
+   "list"
+  ],
+  "method": "GET",
+  "path": "/api/cve-suggestions",
+  "id": "getApiCveSuggestions",
+  "summary": "GET /api/cve-suggestions",
+  "query": [
+   {
+    "name": "organizationId",
+    "type": "integer",
+    "description": "Global admins only."
+   },
+   {
+    "name": "customerId",
+    "type": "string",
+    "description": "Numeric id or publicId of a customer: only this customer."
+   },
+   {
+    "name": "page",
+    "type": "integer"
+   },
+   {
+    "name": "perPage",
+    "type": "integer",
+    "description": "Customers per page. Default 50, capped at 200."
+   }
+  ],
+  "columns": [
+   "customerId",
+   "customerPublicId",
+   "customerName"
+  ]
+ },
+ {
+  "name": [
    "dns-monitors",
    "alert-history",
    "get"
@@ -2423,13 +2706,13 @@
   ],
   "columns": [
    "id",
+   "publicId",
    "organizationId",
    "type",
    "name",
    "isActive",
    "createdAt",
-   "updatedAt",
-   "teamName"
+   "updatedAt"
   ]
  },
  {
@@ -2447,6 +2730,116 @@
   ],
   "hasBody": true,
   "bodyRequired": true
+ },
+ {
+  "name": [
+   "im",
+   "chat",
+   "oncall-groups",
+   "create"
+  ],
+  "method": "POST",
+  "path": "/api/im/chat/oncall-groups",
+  "id": "postApiImChatOncallGroups",
+  "summary": "POST /api/im/chat/oncall-groups",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "im",
+   "chat",
+   "oncall-groups",
+   "delete"
+  ],
+  "method": "DELETE",
+  "path": "/api/im/chat/oncall-groups/{id}",
+  "id": "deleteApiImChatOncallGroupsId",
+  "summary": "DELETE /api/im/chat/oncall-groups/{id}",
+  "pathParams": [
+   "id"
+  ],
+  "confirm": true
+ },
+ {
+  "name": [
+   "im",
+   "chat",
+   "oncall-groups",
+   "list"
+  ],
+  "method": "GET",
+  "path": "/api/im/chat/oncall-groups",
+  "id": "getApiImChatOncallGroups",
+  "summary": "GET /api/im/chat/oncall-groups",
+  "columns": [
+   "id",
+   "publicId",
+   "workspaceId",
+   "teamId",
+   "tierOrder",
+   "usergroupId",
+   "lastError",
+   "createdAt"
+  ]
+ },
+ {
+  "name": [
+   "im",
+   "chat",
+   "oncall-groups",
+   "update"
+  ],
+  "method": "PATCH",
+  "path": "/api/im/chat/oncall-groups/{id}",
+  "id": "patchApiImChatOncallGroupsId",
+  "summary": "PATCH /api/im/chat/oncall-groups/{id}",
+  "pathParams": [
+   "id"
+  ],
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "im",
+   "chat",
+   "workspaces",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/im/chat/workspaces",
+  "id": "getApiImChatWorkspaces",
+  "summary": "GET /api/im/chat/workspaces",
+  "columns": [
+   "id",
+   "publicId",
+   "platform",
+   "name",
+   "externalTeamId",
+   "createdAt"
+  ]
+ },
+ {
+  "name": [
+   "im",
+   "chat",
+   "workspaces",
+   "usergroups",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/im/chat/workspaces/{id}/usergroups",
+  "id": "getApiImChatWorkspacesIdUsergroups",
+  "summary": "GET /api/im/chat/workspaces/{id}/usergroups",
+  "pathParams": [
+   "id"
+  ],
+  "columns": [
+   "id",
+   "handle",
+   "name"
+  ]
  },
  {
   "name": [
@@ -2470,6 +2863,34 @@
   "path": "/api/im/follow-up",
   "id": "getApiImFollowUp",
   "summary": "GET /api/im/follow-up"
+ },
+ {
+  "name": [
+   "im",
+   "import",
+   "opsgenie",
+   "apply"
+  ],
+  "method": "POST",
+  "path": "/api/im/import/opsgenie/apply",
+  "id": "postApiImImportOpsgenieApply",
+  "summary": "POST /api/im/import/opsgenie/apply",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "im",
+   "import",
+   "opsgenie",
+   "preview"
+  ],
+  "method": "POST",
+  "path": "/api/im/import/opsgenie/preview",
+  "id": "postApiImImportOpsgeniePreview",
+  "summary": "POST /api/im/import/opsgenie/preview",
+  "hasBody": true,
+  "bodyRequired": true
  },
  {
   "name": [
@@ -2511,6 +2932,22 @@
   "path": "/api/im/incidents/{id}/assign",
   "id": "postApiImIncidentsIdAssign",
   "summary": "POST /api/im/incidents/{id}/assign",
+  "pathParams": [
+   "id"
+  ],
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "im",
+   "incidents",
+   "bridge"
+  ],
+  "method": "POST",
+  "path": "/api/im/incidents/{id}/bridge",
+  "id": "postApiImIncidentsIdBridge",
+  "summary": "POST /api/im/incidents/{id}/bridge",
   "pathParams": [
    "id"
   ],
@@ -2729,6 +3166,11 @@
     "description": "triggeredAt \u003c= to."
    },
    {
+    "name": "resolvedFrom",
+    "type": "string",
+    "description": "resolvedAt \u003e= resolvedFrom."
+   },
+   {
     "name": "q",
     "type": "string",
     "description": "Title search."
@@ -2764,13 +3206,13 @@
   ],
   "columns": [
    "id",
+   "publicId",
    "organizationId",
    "teamId",
    "title",
    "severity",
    "severityManual",
-   "status",
-   "escalationEpoch"
+   "status"
   ]
  },
  {
@@ -2942,6 +3384,22 @@
   "path": "/api/im/incidents/{id}/statuspage-update",
   "id": "postApiImIncidentsIdStatuspageUpdate",
   "summary": "POST /api/im/incidents/{id}/statuspage-update",
+  "pathParams": [
+   "id"
+  ],
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "im",
+   "incidents",
+   "team"
+  ],
+  "method": "POST",
+  "path": "/api/im/incidents/{id}/team",
+  "id": "postApiImIncidentsIdTeam",
+  "summary": "POST /api/im/incidents/{id}/team",
   "pathParams": [
    "id"
   ],
@@ -3234,11 +3692,11 @@
    "teamId",
    "tierId",
    "tierOrder",
-   "scheduleId",
    "userId",
    "userName",
    "userImage",
-   "shiftEndsAt"
+   "shiftEndsAt",
+   "shiftEndsAtIsLowerBound"
   ]
  },
  {
@@ -3336,6 +3794,36 @@
   "name": [
    "im",
    "outbound",
+   "inbound-token"
+  ],
+  "method": "POST",
+  "path": "/api/im/outbound/{id}/inbound-token",
+  "id": "postApiImOutboundIdInboundToken",
+  "summary": "POST /api/im/outbound/{id}/inbound-token",
+  "pathParams": [
+   "id"
+  ]
+ },
+ {
+  "name": [
+   "im",
+   "outbound",
+   "inbound-token",
+   "delete"
+  ],
+  "method": "DELETE",
+  "path": "/api/im/outbound/{id}/inbound-token",
+  "id": "deleteApiImOutboundIdInboundToken",
+  "summary": "DELETE /api/im/outbound/{id}/inbound-token",
+  "pathParams": [
+   "id"
+  ],
+  "confirm": true
+ },
+ {
+  "name": [
+   "im",
+   "outbound",
    "list"
   ],
   "method": "GET",
@@ -3354,6 +3842,7 @@
   ],
   "columns": [
    "id",
+   "publicId",
    "organizationId",
    "type",
    "name",
@@ -4027,6 +4516,7 @@
   ],
   "columns": [
    "id",
+   "publicId",
    "organizationId",
    "priority",
    "teamId",
@@ -4114,13 +4604,13 @@
   ],
   "columns": [
    "id",
+   "publicId",
    "organizationId",
    "teamId",
    "teamName",
    "name",
    "timezone",
-   "tierId",
-   "createdAt"
+   "tierId"
   ]
  },
  {
@@ -4199,13 +4689,13 @@
   ],
   "columns": [
    "id",
+   "publicId",
    "userId",
    "userName",
    "userImage",
    "type",
    "applyScope",
-   "startsAt",
-   "endsAt"
+   "startsAt"
   ]
  },
  {
@@ -4483,13 +4973,13 @@
   ],
   "columns": [
    "id",
+   "publicId",
    "organizationId",
    "teamId",
    "name",
    "type",
    "autoResolve",
-   "createdAt",
-   "updatedAt"
+   "createdAt"
   ]
  },
  {
@@ -4726,13 +5216,13 @@
   ],
   "columns": [
    "id",
+   "publicId",
    "organizationId",
    "teamId",
    "statusPageId",
    "minSeverity",
    "targetState",
-   "autoResolve",
-   "message"
+   "autoResolve"
   ]
  },
  {
@@ -4858,6 +5348,51 @@
    "startsAt",
    "endsAt",
    "isTeamOverride"
+  ]
+ },
+ {
+  "name": [
+   "im",
+   "teams",
+   "calendar-feed"
+  ],
+  "method": "POST",
+  "path": "/api/im/teams/{id}/calendar-feed",
+  "id": "postApiImTeamsIdCalendarFeed",
+  "summary": "POST /api/im/teams/{id}/calendar-feed",
+  "pathParams": [
+   "id"
+  ]
+ },
+ {
+  "name": [
+   "im",
+   "teams",
+   "calendar-feed",
+   "delete"
+  ],
+  "method": "DELETE",
+  "path": "/api/im/teams/{id}/calendar-feed",
+  "id": "deleteApiImTeamsIdCalendarFeed",
+  "summary": "DELETE /api/im/teams/{id}/calendar-feed",
+  "pathParams": [
+   "id"
+  ],
+  "confirm": true
+ },
+ {
+  "name": [
+   "im",
+   "teams",
+   "calendar-feed",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/im/teams/{id}/calendar-feed",
+  "id": "getApiImTeamsIdCalendarFeed",
+  "summary": "GET /api/im/teams/{id}/calendar-feed",
+  "pathParams": [
+   "id"
   ]
  },
  {
@@ -5006,6 +5541,7 @@
   "summary": "GET /api/im/teams",
   "columns": [
    "id",
+   "publicId",
    "name",
    "labelColor",
    "analyticsEnabled",
@@ -5186,13 +5722,13 @@
   ],
   "columns": [
    "id",
+   "publicId",
    "userId",
    "userName",
    "userImage",
    "type",
    "applyScope",
-   "startsAt",
-   "endsAt"
+   "startsAt"
   ]
  },
  {
@@ -5930,6 +6466,11 @@
      "true",
      "false"
     ]
+   },
+   {
+    "name": "statusPageId",
+    "type": "string",
+    "description": "Only incidents this status page (id or publicId) shows as an incident: linked to it, or manual incidents of its customer."
    }
   ]
  },
@@ -6089,63 +6630,63 @@
   "query": [
    {
     "name": "websiteId",
-    "type": "string",
-    "description": "Numeric website id; only windows that apply to it."
+    "type": "",
+    "description": "website id or publicId; only windows that apply to it."
    },
    {
     "name": "icmpMonitorId",
-    "type": "string",
-    "description": "Numeric ICMP monitor id; only windows that apply to it."
+    "type": "",
+    "description": "ICMP monitor id or publicId; only windows that apply to it."
    },
    {
     "name": "smtpMonitorId",
-    "type": "string",
-    "description": "Numeric SMTP monitor id; only windows that apply to it."
+    "type": "",
+    "description": "SMTP monitor id or publicId; only windows that apply to it."
    },
    {
     "name": "sshMonitorId",
-    "type": "string",
-    "description": "Numeric SSH monitor id; only windows that apply to it."
+    "type": "",
+    "description": "SSH monitor id or publicId; only windows that apply to it."
    },
    {
     "name": "tcpMonitorId",
-    "type": "string",
-    "description": "Numeric TCP monitor id; only windows that apply to it."
+    "type": "",
+    "description": "TCP monitor id or publicId; only windows that apply to it."
    },
    {
     "name": "ftpMonitorId",
-    "type": "string",
-    "description": "Numeric FTP monitor id; only windows that apply to it."
+    "type": "",
+    "description": "FTP monitor id or publicId; only windows that apply to it."
    },
    {
     "name": "imapPopMonitorId",
-    "type": "string",
-    "description": "Numeric IMAP/POP monitor id; only windows that apply to it."
+    "type": "",
+    "description": "IMAP/POP monitor id or publicId; only windows that apply to it."
    },
    {
     "name": "dnsMonitorId",
-    "type": "string",
-    "description": "Numeric DNS monitor id; only windows that apply to it."
+    "type": "",
+    "description": "DNS monitor id or publicId; only windows that apply to it."
    },
    {
     "name": "customerIpId",
-    "type": "string",
-    "description": "Numeric customer IP id; only windows that apply to it."
+    "type": "",
+    "description": "customer IP id or publicId; only windows that apply to it."
    },
    {
     "name": "customerDomainId",
-    "type": "string",
-    "description": "Numeric customer domain id; only windows that apply to it."
+    "type": "",
+    "description": "customer domain id or publicId; only windows that apply to it."
    },
    {
     "name": "customerId",
-    "type": "string",
-    "description": "Numeric customer id; only windows that apply to it."
+    "type": "",
+    "description": "customer id or publicId; only windows that apply to it."
    },
    {
     "name": "organizationId",
     "type": "string",
-    "description": "Numeric organization id; only windows that apply to it."
+    "description": "Numeric organization id."
    },
    {
     "name": "activeOnly",
@@ -6330,6 +6871,17 @@
  },
  {
   "name": [
+   "monitoring-requests"
+  ],
+  "method": "POST",
+  "path": "/api/monitoring-requests",
+  "id": "postApiMonitoringRequests",
+  "summary": "POST /api/monitoring-requests",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
    "monitors",
    "change-requests"
   ],
@@ -6494,7 +7046,8 @@
    "client_name",
    "connected_at",
    "last_active",
-   "scope"
+   "scope",
+   "device_name"
   ]
  },
  {
@@ -7615,10 +8168,10 @@
    "name",
    "vendor",
    "category",
-   "logoUrl",
    "status",
    "staleness",
-   "statusDerived"
+   "statusDerived",
+   "noOverallStatus"
   ]
  },
  {
@@ -8835,6 +9388,62 @@
  {
   "name": [
    "status-pages",
+   "import",
+   "instatus",
+   "apply"
+  ],
+  "method": "POST",
+  "path": "/api/status-pages/import/instatus/apply",
+  "id": "postApiStatusPagesImportInstatusApply",
+  "summary": "POST /api/status-pages/import/instatus/apply",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "status-pages",
+   "import",
+   "instatus",
+   "preview"
+  ],
+  "method": "POST",
+  "path": "/api/status-pages/import/instatus/preview",
+  "id": "postApiStatusPagesImportInstatusPreview",
+  "summary": "POST /api/status-pages/import/instatus/preview",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "status-pages",
+   "import",
+   "statuspage",
+   "apply"
+  ],
+  "method": "POST",
+  "path": "/api/status-pages/import/statuspage/apply",
+  "id": "postApiStatusPagesImportStatuspageApply",
+  "summary": "POST /api/status-pages/import/statuspage/apply",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "status-pages",
+   "import",
+   "statuspage",
+   "preview"
+  ],
+  "method": "POST",
+  "path": "/api/status-pages/import/statuspage/preview",
+  "id": "postApiStatusPagesImportStatuspagePreview",
+  "summary": "POST /api/status-pages/import/statuspage/preview",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "status-pages",
    "list"
   ],
   "method": "GET",
@@ -8842,6 +9451,11 @@
   "id": "getApiStatusPages",
   "summary": "List Status Pages",
   "query": [
+   {
+    "name": "customerId",
+    "type": "string",
+    "description": "Only status pages of this customer (id or publicId)."
+   },
    {
     "name": "envelope",
     "type": "string",
@@ -9893,6 +10507,657 @@
   ],
   "hasBody": true,
   "bodyRequired": true
+ },
+ {
+  "name": [
+   "third-party-monitors",
+   "alert-history",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/third-party-monitors/{id}/alert-history",
+  "id": "getApiThirdPartyMonitorsIdAlertHistory",
+  "summary": "GET /api/third-party-monitors/{id}/alert-history",
+  "pathParams": [
+   "id"
+  ],
+  "query": [
+   {
+    "name": "page",
+    "type": "integer",
+    "description": "Default 1."
+   },
+   {
+    "name": "limit",
+    "type": "integer",
+    "description": "Default 25 (check history 10), capped at 100; exports default 10000, capped at 50000."
+   },
+   {
+    "name": "format",
+    "type": "string",
+    "description": "csv answers a text/csv file instead of the page.",
+    "enum": [
+     "json",
+     "csv"
+    ]
+   },
+   {
+    "name": "download",
+    "type": "string",
+    "description": "1 answers all matching rows as a JSON file instead of the page.",
+    "enum": [
+     "0",
+     "1"
+    ]
+   },
+   {
+    "name": "from",
+    "type": "",
+    "description": "ISO 8601; inclusive."
+   },
+   {
+    "name": "to",
+    "type": "",
+    "description": "ISO 8601; inclusive."
+   },
+   {
+    "name": "status",
+    "type": "string",
+    "enum": [
+     "sent",
+     "failed"
+    ]
+   },
+   {
+    "name": "envelope",
+    "type": "string",
+    "description": "items: answer the list as `{ items, ... }` (schema in x-envelope-response). Becomes the default on 2027-01-18; the current form is deprecated.",
+    "enum": [
+     "items"
+    ]
+   }
+  ]
+ },
+ {
+  "name": [
+   "third-party-monitors",
+   "create"
+  ],
+  "method": "POST",
+  "path": "/api/third-party-monitors",
+  "id": "postApiThirdPartyMonitors",
+  "summary": "POST /api/third-party-monitors",
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "third-party-monitors",
+   "delete"
+  ],
+  "method": "DELETE",
+  "path": "/api/third-party-monitors/{id}",
+  "id": "deleteApiThirdPartyMonitorsId",
+  "summary": "DELETE /api/third-party-monitors/{id}",
+  "pathParams": [
+   "id"
+  ],
+  "confirm": true
+ },
+ {
+  "name": [
+   "third-party-monitors",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/third-party-monitors/{id}",
+  "id": "getApiThirdPartyMonitorsId",
+  "summary": "GET /api/third-party-monitors/{id}",
+  "pathParams": [
+   "id"
+  ]
+ },
+ {
+  "name": [
+   "third-party-monitors",
+   "incident-history",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/third-party-monitors/{id}/incident-history",
+  "id": "getApiThirdPartyMonitorsIdIncidentHistory",
+  "summary": "GET /api/third-party-monitors/{id}/incident-history",
+  "pathParams": [
+   "id"
+  ],
+  "query": [
+   {
+    "name": "page",
+    "type": "integer",
+    "description": "Default 1."
+   },
+   {
+    "name": "limit",
+    "type": "integer",
+    "description": "Default 25 (check history 10), capped at 100; exports default 10000, capped at 50000."
+   },
+   {
+    "name": "format",
+    "type": "string",
+    "description": "csv answers a text/csv file instead of the page.",
+    "enum": [
+     "json",
+     "csv"
+    ]
+   },
+   {
+    "name": "download",
+    "type": "string",
+    "description": "1 answers all matching rows as a JSON file instead of the page.",
+    "enum": [
+     "0",
+     "1"
+    ]
+   },
+   {
+    "name": "from",
+    "type": "",
+    "description": "ISO 8601; inclusive."
+   },
+   {
+    "name": "to",
+    "type": "",
+    "description": "ISO 8601; inclusive."
+   },
+   {
+    "name": "status",
+    "type": "string",
+    "enum": [
+     "open",
+     "resolved",
+     "acknowledged"
+    ]
+   },
+   {
+    "name": "type",
+    "type": "string",
+    "enum": [
+     "downtime",
+     "http_status",
+     "ssl_expiry",
+     "ssl_critical",
+     "ssl_warning",
+     "response_time",
+     "dnsbl",
+     "domain_expiry_warning",
+     "critical",
+     "inconclusive"
+    ]
+   },
+   {
+    "name": "envelope",
+    "type": "string",
+    "description": "items: answer the list as `{ items, ... }` (schema in x-envelope-response). Becomes the default on 2027-01-18; the current form is deprecated.",
+    "enum": [
+     "items"
+    ]
+   }
+  ]
+ },
+ {
+  "name": [
+   "third-party-monitors",
+   "list"
+  ],
+  "method": "GET",
+  "path": "/api/third-party-monitors",
+  "id": "getApiThirdPartyMonitors",
+  "summary": "GET /api/third-party-monitors",
+  "query": [
+   {
+    "name": "organizationId",
+    "type": "integer",
+    "description": "Global admins only."
+   },
+   {
+    "name": "customerId",
+    "type": "string",
+    "description": "Customer id or public id."
+   },
+   {
+    "name": "providerSlug",
+    "type": "string",
+    "description": "Only monitors that contain this provider."
+   },
+   {
+    "name": "search",
+    "type": "string",
+    "description": "Monitor name or the name of one of its providers."
+   },
+   {
+    "name": "statuses",
+    "type": "string",
+    "description": "Comma-separated: active, disabled."
+   },
+   {
+    "name": "page",
+    "type": "integer"
+   },
+   {
+    "name": "perPage",
+    "type": "integer",
+    "description": "Default 50, capped at 200."
+   }
+  ],
+  "columns": [
+   "id",
+   "publicId",
+   "organizationId",
+   "customerId",
+   "name",
+   "providerCount",
+   "slots",
+   "status"
+  ]
+ },
+ {
+  "name": [
+   "third-party-monitors",
+   "quota-preview",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/third-party-monitors/quota-preview",
+  "id": "getApiThirdPartyMonitorsQuotaPreview",
+  "summary": "GET /api/third-party-monitors/quota-preview",
+  "query": [
+   {
+    "name": "providerCount",
+    "type": "integer",
+    "required": true,
+    "description": "Number of providers the monitor would have."
+   },
+   {
+    "name": "monitorId",
+    "type": "string",
+    "description": "Existing monitor (id or public id) whose provider list is being edited. Omit for a new monitor."
+   }
+  ]
+ },
+ {
+  "name": [
+   "third-party-monitors",
+   "update"
+  ],
+  "method": "PATCH",
+  "path": "/api/third-party-monitors/{id}",
+  "id": "patchApiThirdPartyMonitorsId",
+  "summary": "PATCH /api/third-party-monitors/{id}",
+  "pathParams": [
+   "id"
+  ],
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "tools",
+   "asn-lookup",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/asn-lookup",
+  "id": "getApiToolsAsnLookup",
+  "summary": "ASN lookup",
+  "query": [
+   {
+    "name": "q",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "dkim-check",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/dkim-check",
+  "id": "getApiToolsDkimCheck",
+  "summary": "DKIM check",
+  "query": [
+   {
+    "name": "domain",
+    "type": "string"
+   },
+   {
+    "name": "selector",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "dmarc-check",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/dmarc-check",
+  "id": "getApiToolsDmarcCheck",
+  "summary": "DMARC check",
+  "query": [
+   {
+    "name": "domain",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "dns-lookup",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/dns-lookup",
+  "id": "getApiToolsDnsLookup",
+  "summary": "DNS lookup",
+  "query": [
+   {
+    "name": "domain",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "dns-propagation",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/dns-propagation",
+  "id": "getApiToolsDnsPropagation",
+  "summary": "DNS propagation",
+  "query": [
+   {
+    "name": "domain",
+    "type": "string"
+   },
+   {
+    "name": "type",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "dnsbl-check",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/dnsbl-check",
+  "id": "getApiToolsDnsblCheck",
+  "summary": "DNS blocklist check",
+  "query": [
+   {
+    "name": "ip",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "domain-expiry",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/domain-expiry",
+  "id": "getApiToolsDomainExpiry",
+  "summary": "Domain expiry",
+  "query": [
+   {
+    "name": "domain",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "hsts-check",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/hsts-check",
+  "id": "getApiToolsHstsCheck",
+  "summary": "HSTS check",
+  "query": [
+   {
+    "name": "domain",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "http-headers",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/http-headers",
+  "id": "getApiToolsHttpHeaders",
+  "summary": "HTTP headers",
+  "query": [
+   {
+    "name": "url",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "ip-geolocation",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/ip-geolocation",
+  "id": "getApiToolsIpGeolocation",
+  "summary": "IP geolocation",
+  "query": [
+   {
+    "name": "q",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "mx-lookup",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/mx-lookup",
+  "id": "getApiToolsMxLookup",
+  "summary": "MX lookup",
+  "query": [
+   {
+    "name": "domain",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "ping-test",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/ping-test",
+  "id": "getApiToolsPingTest",
+  "summary": "Ping test (TCP)",
+  "query": [
+   {
+    "name": "host",
+    "type": "string"
+   },
+   {
+    "name": "port",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "port-checker",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/port-checker",
+  "id": "getApiToolsPortChecker",
+  "summary": "Port check",
+  "query": [
+   {
+    "name": "host",
+    "type": "string"
+   },
+   {
+    "name": "port",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "redirect-check",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/redirect-check",
+  "id": "getApiToolsRedirectCheck",
+  "summary": "Redirect check",
+  "query": [
+   {
+    "name": "url",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "response-time-check",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/response-time-check",
+  "id": "getApiToolsResponseTimeCheck",
+  "summary": "Response time",
+  "query": [
+   {
+    "name": "url",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "reverse-dns-lookup",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/reverse-dns-lookup",
+  "id": "getApiToolsReverseDnsLookup",
+  "summary": "Reverse DNS lookup",
+  "query": [
+   {
+    "name": "ip",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "spf-check",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/spf-check",
+  "id": "getApiToolsSpfCheck",
+  "summary": "SPF check",
+  "query": [
+   {
+    "name": "domain",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "ssl-certificate-checker",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/ssl-certificate-checker",
+  "id": "getApiToolsSslCertificateChecker",
+  "summary": "Check SSL certificate",
+  "query": [
+   {
+    "name": "host",
+    "type": "string"
+   },
+   {
+    "name": "port",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "website-status",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/website-status",
+  "id": "getApiToolsWebsiteStatus",
+  "summary": "Website status",
+  "query": [
+   {
+    "name": "url",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "name": [
+   "tools",
+   "whois-lookup",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/tools/whois-lookup",
+  "id": "getApiToolsWhoisLookup",
+  "summary": "WHOIS lookup",
+  "query": [
+   {
+    "name": "domain",
+    "type": "string"
+   }
+  ]
  },
  {
   "name": [
