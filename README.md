@@ -91,6 +91,8 @@ The full list of checks, including the image, is in [RELEASING.md](RELEASING.md)
     uptimeify tags create --field name=production
     uptimeify tags update 7 --field name=staging
     uptimeify tags delete 7 --yes
+    uptimeify cve-products list --search nginx
+    uptimeify cve-monitors list
 
 Run `uptimeify --help` or `uptimeify <group> --help` for the full list.
 
@@ -109,6 +111,22 @@ Output:
 - `--json` prints the response as JSON. Piped, it is byte-exact. On a terminal it is sanitised.
 - A binary response (for example a PDF report) is refused on a terminal. Redirect it to a file:
   `uptimeify <command> > report.pdf`.
+
+CVE monitors (`cve-monitors`) use the `api:monitors:read` and `api:monitors:write` scopes, which the
+sign-in already covers. Find product slugs in the catalog, then create a monitor:
+
+    uptimeify cve-products list --search php
+    uptimeify cve-monitors create --body monitor.json
+    uptimeify cve-monitors update 5 --field digestInterval=weekly
+    uptimeify cve-monitors findings list 5 --states open --severities critical,high
+    uptimeify cve-monitors findings update 5 9 --field state=patched
+    uptimeify cve-monitors quota-preview get --product-count 12
+
+`monitor.json` holds `customerId`, `name` and `products` (each with `productSlug` and optionally
+`branch`, `version`, `minSeverity`). Every started 10 products take one monitor slot. `digestInterval`
+is passed through as given; the server accepts `immediate`, `daily` and `weekly`, and, once released
+there, `hourly`, `every_3_hours` and `every_12_hours`. `findings update` accepts `state` `open`,
+`patched` or `not_affected`.
 
 Delete commands and a named set of other irreversible operations (rotating tokens, MFA reset,
 bulk actions, merging incidents, cancelling a maintenance) ask for confirmation on stderr, but
