@@ -858,8 +858,7 @@
   "name": [
    "cve-monitors",
    "findings",
-   "export.pdf",
-   "get"
+   "export-pdf"
   ],
   "method": "GET",
   "path": "/api/cve-monitors/{id}/findings/export.pdf",
