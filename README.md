@@ -123,7 +123,10 @@ sign-in already covers. Find product slugs in the catalog, then create a monitor
     uptimeify cve-monitors quota-preview get --product-count 12
 
 `monitor.json` holds `customerId`, `name` and `products` (each with `productSlug` and optionally
-`branch`, `version`, `minSeverity`). Every started 10 products take one monitor slot. `digestInterval`
+`branch`, `versions`, `minSeverity`). `versions` is a list of up to 20 exact versions
+(digits and dots, applications only), for example `"versions": ["8.3.1", "8.4.3"]`; on the command line
+`--field 'products:=[{"productSlug":"php","versions":["8.3.1"]}]'`. The single `version` is deprecated and must not
+be sent together with `versions`. `update` replaces the whole `products` list. Every started 10 products take one monitor slot. `digestInterval`
 is passed through as given; the server accepts `immediate`, `daily` and `weekly`, and, once released
 there, `hourly`, `every_3_hours` and `every_12_hours`. `findings update` accepts `state` `open`,
 `patched` or `not_affected`.

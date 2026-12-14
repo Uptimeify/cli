@@ -842,6 +842,58 @@
   "name": [
    "cve-monitors",
    "findings",
+   "bulk"
+  ],
+  "method": "POST",
+  "path": "/api/cve-monitors/{id}/findings/bulk",
+  "id": "postApiCveMonitorsIdFindingsBulk",
+  "summary": "POST /api/cve-monitors/{id}/findings/bulk",
+  "pathParams": [
+   "id"
+  ],
+  "hasBody": true,
+  "bodyRequired": true
+ },
+ {
+  "name": [
+   "cve-monitors",
+   "findings",
+   "export.pdf",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/cve-monitors/{id}/findings/export.pdf",
+  "id": "getApiCveMonitorsIdFindingsExportPdf",
+  "summary": "GET /api/cve-monitors/{id}/findings/export.pdf",
+  "pathParams": [
+   "id"
+  ],
+  "query": [
+   {
+    "name": "states",
+    "type": "string",
+    "description": "Comma-separated: open, patched, not_affected, withdrawn. Default open."
+   },
+   {
+    "name": "severities",
+    "type": "string",
+    "description": "Comma-separated: low, medium, high, critical, unknown. Default all."
+   },
+   {
+    "name": "lang",
+    "type": "string",
+    "description": "Language of the PDF. Default: your language, German or otherwise English.",
+    "enum": [
+     "de",
+     "en"
+    ]
+   }
+  ]
+ },
+ {
+  "name": [
+   "cve-monitors",
+   "findings",
    "list"
   ],
   "method": "GET",
@@ -1045,6 +1097,44 @@
    "category",
    "source",
    "supportsVersion"
+  ]
+ },
+ {
+  "name": [
+   "cve-products",
+   "packages",
+   "get"
+  ],
+  "method": "GET",
+  "path": "/api/cve-products/{slug}/packages",
+  "id": "getApiCveProductsSlugPackages",
+  "summary": "GET /api/cve-products/{slug}/packages",
+  "pathParams": [
+   "slug"
+  ],
+  "query": [
+   {
+    "name": "branch",
+    "type": "string",
+    "description": "Release key of the product (13). Omit for every release."
+   },
+   {
+    "name": "search",
+    "type": "string",
+    "description": "Part of the package name."
+   },
+   {
+    "name": "page",
+    "type": "integer"
+   },
+   {
+    "name": "perPage",
+    "type": "integer",
+    "description": "Default 50, capped at 200."
+   }
+  ],
+  "columns": [
+   "name"
   ]
  },
  {
@@ -6471,6 +6561,17 @@
     "name": "statusPageId",
     "type": "string",
     "description": "Only incidents this status page (id or publicId) shows as an incident: linked to it, or manual incidents of its customer."
+   },
+   {
+    "name": "falseAlarm",
+    "type": "string",
+    "description": "true or 1: only incidents marked as false alarm; false or 0: only incidents not marked. Default: all.",
+    "enum": [
+     "0",
+     "1",
+     "true",
+     "false"
+    ]
    }
   ]
  },
