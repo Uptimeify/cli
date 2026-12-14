@@ -42,6 +42,8 @@ func TestCVEMonitorCommands(t *testing.T) {
 		{[]string{"cve-monitors", "list", "--search", "php", "--statuses", "active"}, "GET", "/api/cve-monitors", map[string]string{"search": "php", "statuses": "active"}, ""},
 		{[]string{"cve-monitors", "get", "5"}, "GET", "/api/cve-monitors/5", nil, ""},
 		{[]string{"cve-monitors", "update", "5", "--field", "digestInterval=every_3_hours"}, "PATCH", "/api/cve-monitors/5", nil, `{"digestInterval":"every_3_hours"}`},
+		{[]string{"cve-monitors", "update", "5", "--field", `products:=[{"productSlug":"php","versions":["8.3.1","8.4.3"]}]`}, "PATCH", "/api/cve-monitors/5", nil, `{"products":[{"productSlug":"php","versions":["8.3.1","8.4.3"]}]}`},
+		{[]string{"cve-monitors", "findings", "export-pdf", "5", "--states", "open"}, "GET", "/api/cve-monitors/5/findings/export.pdf", map[string]string{"states": "open"}, ""},
 		{[]string{"cve-monitors", "delete", "5", "--yes"}, "DELETE", "/api/cve-monitors/5", nil, ""},
 		{[]string{"cve-monitors", "findings", "list", "5", "--states", "open,patched", "--severities", "critical"}, "GET", "/api/cve-monitors/5/findings", map[string]string{"states": "open,patched", "severities": "critical"}, ""},
 		{[]string{"cve-monitors", "findings", "update", "5", "9", "--field", "state=patched"}, "PATCH", "/api/cve-monitors/5/findings/9", nil, `{"state":"patched"}`},
@@ -72,7 +74,7 @@ func TestCVEMonitorCommands(t *testing.T) {
 }
 
 func TestCVEMonitorCreateReadsBodyFromStdin(t *testing.T) {
-	in := `{"customerId":1,"name":"x","products":[{"productSlug":"php"}]}`
+	in := `{"customerId":1,"name":"x","products":[{"productSlug":"php","versions":["8.3.1","8.4.3"]}]}`
 	f := &fake{res: &client.Response{Status: 201, ContentType: "application/json", Body: []byte(`{"id":1}`)}}
 	ops, _ := Ops()
 	root := &cobra.Command{Use: "uptimeify", SilenceUsage: true, SilenceErrors: true}

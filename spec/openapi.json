@@ -10568,10 +10568,20 @@
                                   ]
                                 },
                                 "version": {
+                                  "description": "The first of versions, null when there is none. Deprecated: use versions; removed on 2027-01-18.",
+                                  "deprecated": true,
+                                  "x-replaced-by": "versions",
                                   "type": [
                                     "string",
                                     "null"
                                   ]
+                                },
+                                "versions": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Exact versions of the entry in the order they were sent. Empty = no version check."
                                 },
                                 "minSeverity": {
                                   "type": "string",
@@ -10581,6 +10591,13 @@
                                     "high",
                                     "critical"
                                   ]
+                                },
+                                "packages": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Source packages the entry is limited to, sorted. Empty = every package of the release; always empty for applications."
                                 }
                               },
                               "required": [
@@ -10588,7 +10605,9 @@
                                 "product",
                                 "branch",
                                 "version",
-                                "minSeverity"
+                                "versions",
+                                "minSeverity",
+                                "packages"
                               ]
                             }
                           },
@@ -10631,6 +10650,9 @@
                             "type": "string",
                             "enum": [
                               "immediate",
+                              "hourly",
+                              "every_3_hours",
+                              "every_12_hours",
                               "daily",
                               "weekly"
                             ]
@@ -10913,10 +10935,20 @@
                             ]
                           },
                           "version": {
+                            "description": "The first of versions, null when there is none. Deprecated: use versions; removed on 2027-01-18.",
+                            "deprecated": true,
+                            "x-replaced-by": "versions",
                             "type": [
                               "string",
                               "null"
                             ]
+                          },
+                          "versions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Exact versions of the entry in the order they were sent. Empty = no version check."
                           },
                           "minSeverity": {
                             "type": "string",
@@ -10926,6 +10958,13 @@
                               "high",
                               "critical"
                             ]
+                          },
+                          "packages": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Source packages the entry is limited to, sorted. Empty = every package of the release; always empty for applications."
                           }
                         },
                         "required": [
@@ -10933,7 +10972,9 @@
                           "product",
                           "branch",
                           "version",
-                          "minSeverity"
+                          "versions",
+                          "minSeverity",
+                          "packages"
                         ]
                       }
                     },
@@ -10976,6 +11017,9 @@
                       "type": "string",
                       "enum": [
                         "immediate",
+                        "hourly",
+                        "every_3_hours",
+                        "every_12_hours",
                         "daily",
                         "weekly"
                       ]
@@ -11187,7 +11231,9 @@
                           ]
                         },
                         "version": {
-                          "description": "Exact version, digits separated by dots (8.4.3). Applications only: then only advisories whose affected range contains this version are reported. Not allowed for distributions (400 versionNotSupported).",
+                          "description": "Exact version, digits separated by dots (8.4.3). Cannot be combined with versions (400 invalidRequestBody). Deprecated: use versions; removed on 2027-01-18.",
+                          "deprecated": true,
+                          "x-replaced-by": "versions",
                           "anyOf": [
                             {
                               "type": "string",
@@ -11198,6 +11244,16 @@
                             }
                           ]
                         },
+                        "versions": {
+                          "description": "Exact versions, digits separated by dots (8.4.3), up to 20, duplicates are dropped. Applications only: then only advisories whose affected range contains at least one of these versions are reported. Empty or omitted = no version check. Not allowed for distributions (400 versionNotSupported).",
+                          "maxItems": 20,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 50
+                          }
+                        },
                         "minSeverity": {
                           "description": "Lowest severity that is reported for this product. Default high. Advisories without a severity are always reported.",
                           "type": "string",
@@ -11206,6 +11262,23 @@
                             "medium",
                             "high",
                             "critical"
+                          ]
+                        },
+                        "packages": {
+                          "description": "Distributions only: source package names (openssl, nginx) this entry is limited to; only advisories for these packages are reported. Empty, null or omitted = every package of the release. Suggestions: GET /api/cve-products/{slug}/packages. Not allowed for applications (400 packagesNotSupported).",
+                          "anyOf": [
+                            {
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z0-9][a-z0-9.+-]*$"
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
                           ]
                         }
                       },
@@ -11231,16 +11304,19 @@
                     ]
                   },
                   "digestInterval": {
-                    "description": "daily (default) or weekly: one summary mail at digestHour. immediate: every reported advisory is sent on its own, no summary.",
+                    "description": "daily (default) or weekly: one summary mail at digestHour. every_3_hours, every_12_hours: one summary mail per slot, slots start at digestHour and repeat every 3 or 12 hours in digestTimezone. hourly: at most one summary mail per hour, digestHour does not apply. A summary is only sent when there is something new. immediate: every reported advisory is sent on its own, no summary.",
                     "type": "string",
                     "enum": [
                       "immediate",
+                      "hourly",
+                      "every_3_hours",
+                      "every_12_hours",
                       "daily",
                       "weekly"
                     ]
                   },
                   "digestHour": {
-                    "description": "Hour of the summary mail in digestTimezone. Default 8.",
+                    "description": "Hour of the summary mail in digestTimezone; for every_3_hours and every_12_hours the first slot of the day cycle. Ignored for hourly and immediate. Default 8.",
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 23
@@ -11636,10 +11712,20 @@
                             ]
                           },
                           "version": {
+                            "description": "The first of versions, null when there is none. Deprecated: use versions; removed on 2027-01-18.",
+                            "deprecated": true,
+                            "x-replaced-by": "versions",
                             "type": [
                               "string",
                               "null"
                             ]
+                          },
+                          "versions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Exact versions of the entry in the order they were sent. Empty = no version check."
                           },
                           "minSeverity": {
                             "type": "string",
@@ -11649,6 +11735,13 @@
                               "high",
                               "critical"
                             ]
+                          },
+                          "packages": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Source packages the entry is limited to, sorted. Empty = every package of the release; always empty for applications."
                           }
                         },
                         "required": [
@@ -11656,7 +11749,9 @@
                           "product",
                           "branch",
                           "version",
-                          "minSeverity"
+                          "versions",
+                          "minSeverity",
+                          "packages"
                         ]
                       }
                     },
@@ -11699,6 +11794,9 @@
                       "type": "string",
                       "enum": [
                         "immediate",
+                        "hourly",
+                        "every_3_hours",
+                        "every_12_hours",
                         "daily",
                         "weekly"
                       ]
@@ -11977,10 +12075,20 @@
                             ]
                           },
                           "version": {
+                            "description": "The first of versions, null when there is none. Deprecated: use versions; removed on 2027-01-18.",
+                            "deprecated": true,
+                            "x-replaced-by": "versions",
                             "type": [
                               "string",
                               "null"
                             ]
+                          },
+                          "versions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Exact versions of the entry in the order they were sent. Empty = no version check."
                           },
                           "minSeverity": {
                             "type": "string",
@@ -11990,6 +12098,13 @@
                               "high",
                               "critical"
                             ]
+                          },
+                          "packages": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Source packages the entry is limited to, sorted. Empty = every package of the release; always empty for applications."
                           }
                         },
                         "required": [
@@ -11997,7 +12112,9 @@
                           "product",
                           "branch",
                           "version",
-                          "minSeverity"
+                          "versions",
+                          "minSeverity",
+                          "packages"
                         ]
                       }
                     },
@@ -12040,6 +12157,9 @@
                       "type": "string",
                       "enum": [
                         "immediate",
+                        "hourly",
+                        "every_3_hours",
+                        "every_12_hours",
                         "daily",
                         "weekly"
                       ]
@@ -12237,7 +12357,7 @@
                     "maxLength": 255
                   },
                   "products": {
-                    "description": "Full replacement list. Entries that stay (same product and branch) keep their findings; removed entries lose theirs without a notification. A changed version or minSeverity makes the entry start over: findings of the last 30 days are recorded without a notification.",
+                    "description": "Full replacement list. Entries that stay (same product and branch) keep their findings; removed entries lose theirs without a notification. A changed set of versions, minSeverity or packages makes the entry start over: findings of the last 30 days are recorded without a notification. A kept entry without packages keeps its stored package filter; packages [] or null clears it. A new entry without packages covers every package.",
                     "minItems": 1,
                     "maxItems": 200,
                     "type": "array",
@@ -12263,7 +12383,9 @@
                           ]
                         },
                         "version": {
-                          "description": "Exact version, digits separated by dots (8.4.3). Applications only: then only advisories whose affected range contains this version are reported. Not allowed for distributions (400 versionNotSupported).",
+                          "description": "Exact version, digits separated by dots (8.4.3). Cannot be combined with versions (400 invalidRequestBody). Deprecated: use versions; removed on 2027-01-18.",
+                          "deprecated": true,
+                          "x-replaced-by": "versions",
                           "anyOf": [
                             {
                               "type": "string",
@@ -12274,6 +12396,16 @@
                             }
                           ]
                         },
+                        "versions": {
+                          "description": "Exact versions, digits separated by dots (8.4.3), up to 20, duplicates are dropped. Applications only: then only advisories whose affected range contains at least one of these versions are reported. Empty or omitted = no version check. Not allowed for distributions (400 versionNotSupported).",
+                          "maxItems": 20,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 50
+                          }
+                        },
                         "minSeverity": {
                           "description": "Lowest severity that is reported for this product. Default high. Advisories without a severity are always reported.",
                           "type": "string",
@@ -12282,6 +12414,23 @@
                             "medium",
                             "high",
                             "critical"
+                          ]
+                        },
+                        "packages": {
+                          "description": "Distributions only: source package names (openssl, nginx) this entry is limited to; only advisories for these packages are reported. Empty, null or omitted = every package of the release. Suggestions: GET /api/cve-products/{slug}/packages. Not allowed for applications (400 packagesNotSupported).",
+                          "anyOf": [
+                            {
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z0-9][a-z0-9.+-]*$"
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
                           ]
                         }
                       },
@@ -12305,16 +12454,19 @@
                     ]
                   },
                   "digestInterval": {
-                    "description": "daily (default) or weekly: one summary mail at digestHour. immediate: every reported advisory is sent on its own, no summary.",
+                    "description": "daily (default) or weekly: one summary mail at digestHour. every_3_hours, every_12_hours: one summary mail per slot, slots start at digestHour and repeat every 3 or 12 hours in digestTimezone. hourly: at most one summary mail per hour, digestHour does not apply. A summary is only sent when there is something new. immediate: every reported advisory is sent on its own, no summary.",
                     "type": "string",
                     "enum": [
                       "immediate",
+                      "hourly",
+                      "every_3_hours",
+                      "every_12_hours",
                       "daily",
                       "weekly"
                     ]
                   },
                   "digestHour": {
-                    "description": "Hour of the summary mail in digestTimezone. Default 8.",
+                    "description": "Hour of the summary mail in digestTimezone; for every_3_hours and every_12_hours the first slot of the day cycle. Ignored for hourly and immediate. Default 8.",
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 23
@@ -12499,10 +12651,20 @@
                             ]
                           },
                           "version": {
+                            "description": "The first of versions, null when there is none. Deprecated: use versions; removed on 2027-01-18.",
+                            "deprecated": true,
+                            "x-replaced-by": "versions",
                             "type": [
                               "string",
                               "null"
                             ]
+                          },
+                          "versions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Exact versions of the entry. Empty = no version check."
                           },
                           "advisory": {
                             "type": "object",
@@ -12669,6 +12831,7 @@
                           "product",
                           "branch",
                           "version",
+                          "versions",
                           "advisory"
                         ]
                       }
@@ -12693,6 +12856,298 @@
                     "perPage"
                   ],
                   "description": "Order is fixed: severity descending (critical, high, medium, low, unknown), then firstSeenAt descending, then id descending. There is no sort parameter."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or missing parameters: `invalidRequestBody` with `data.issues`, or a field-specific code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API token (`unauthorized`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but the role, the customer binding or the scopes of the token do not allow this call (e.g. `forbidden`, `customerScopedTokenForbidden`, `apiTokenScopeForbidden`). See https://docs.uptimeify.io/api/introduction/permissions-by-endpoint.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such resource, or not visible to this token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cve-monitors/{id}/findings/bulk": {
+      "post": {
+        "operationId": "postApiCveMonitorsIdFindingsBulk",
+        "summary": "POST /api/cve-monitors/{id}/findings/bulk",
+        "tags": [
+          "Cve Monitors"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "updated": {
+                      "type": "integer",
+                      "description": "Findings whose state changed."
+                    },
+                    "unchanged": {
+                      "type": "integer",
+                      "description": "Findings already in the target state."
+                    },
+                    "withdrawn": {
+                      "type": "integer",
+                      "description": "Findings the source withdrew; their state is never changed."
+                    },
+                    "notFound": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0
+                      },
+                      "description": "findingIds that are no finding of this monitor. Always empty for filter."
+                    }
+                  },
+                  "required": [
+                    "updated",
+                    "unchanged",
+                    "withdrawn",
+                    "notFound"
+                  ],
+                  "description": "One transaction for up to 5000 findings (400 tooManyFindings above). Same rules as changing one finding: withdrawn findings stay, open findings that were sent immediately are resolved in Incident Management."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or missing parameters: `invalidRequestBody` with `data.issues`, or a field-specific code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API token (`unauthorized`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but the role, the customer binding or the scopes of the token do not allow this call (e.g. `forbidden`, `customerScopedTokenForbidden`, `apiTokenScopeForbidden`). See https://docs.uptimeify.io/api/introduction/permissions-by-endpoint.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such resource, or not visible to this token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "patched",
+                      "not_affected"
+                    ],
+                    "description": "Target state for every selected finding. withdrawn cannot be sent."
+                  },
+                  "findingIds": {
+                    "description": "Findings of this monitor to change. Send either findingIds or filter.",
+                    "minItems": 1,
+                    "maxItems": 5000,
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "filter": {
+                    "description": "Every finding of this monitor that matches, like the list filter. Send either findingIds or filter.",
+                    "type": "object",
+                    "properties": {
+                      "states": {
+                        "description": "Default [open].",
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "open",
+                            "patched",
+                            "not_affected",
+                            "withdrawn"
+                          ]
+                        }
+                      },
+                      "severities": {
+                        "description": "Default all.",
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "low",
+                            "medium",
+                            "high",
+                            "critical",
+                            "unknown"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cve-monitors/{id}/findings/export.pdf": {
+      "get": {
+        "operationId": "getApiCveMonitorsIdFindingsExportPdf",
+        "summary": "GET /api/cve-monitors/{id}/findings/export.pdf",
+        "tags": [
+          "Cve Monitors"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "states",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated: open, patched, not_affected, withdrawn. Default open.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "severities",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated: low, medium, high, critical, unknown. Default all.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the PDF. Default: your language, German or otherwise English.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "de",
+                "en"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
                 }
               }
             }
@@ -12849,10 +13304,20 @@
                       ]
                     },
                     "version": {
+                      "description": "The first of versions, null when there is none. Deprecated: use versions; removed on 2027-01-18.",
+                      "deprecated": true,
+                      "x-replaced-by": "versions",
                       "type": [
                         "string",
                         "null"
                       ]
+                    },
+                    "versions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Exact versions of the entry. Empty = no version check."
                     },
                     "advisory": {
                       "type": "object",
@@ -13019,6 +13484,7 @@
                     "product",
                     "branch",
                     "version",
+                    "versions",
                     "advisory"
                   ]
                 }
@@ -13267,6 +13733,160 @@
           },
           "403": {
             "description": "Authenticated, but the role, the customer binding or the scopes of the token do not allow this call (e.g. `forbidden`, `customerScopedTokenForbidden`, `apiTokenScopeForbidden`). See https://docs.uptimeify.io/api/introduction/permissions-by-endpoint.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cve-products/{slug}/packages": {
+      "get": {
+        "operationId": "getApiCveProductsSlugPackages",
+        "summary": "GET /api/cve-products/{slug}/packages",
+        "tags": [
+          "Cve Products"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "query",
+            "required": false,
+            "description": "Release key of the product (13). Omit for every release.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "description": "Part of the package name.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "required": false,
+            "description": "Default 50, capped at 200.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "Source package name as the distribution names it in its advisories."
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ]
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "perPage": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "total",
+                    "page",
+                    "perPage"
+                  ],
+                  "description": "Distributions only (400 packagesNotSupported for applications). Packages named in the mirrored advisories of this product, ordered by name."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or missing parameters: `invalidRequestBody` with `data.issues`, or a field-specific code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API token (`unauthorized`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but the role, the customer binding or the scopes of the token do not allow this call (e.g. `forbidden`, `customerScopedTokenForbidden`, `apiTokenScopeForbidden`). See https://docs.uptimeify.io/api/introduction/permissions-by-endpoint.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such resource, or not visible to this token.",
             "content": {
               "application/json": {
                 "schema": {
@@ -43919,6 +44539,9 @@
                           "threadCommentSync": {
                             "type": "boolean"
                           },
+                          "anyoneCanAcknowledge": {
+                            "type": "boolean"
+                          },
                           "incidentChannelMinSeverity": {
                             "type": "string",
                             "enum": [
@@ -44244,6 +44867,9 @@
                             "type": "boolean"
                           },
                           "threadCommentSync": {
+                            "type": "boolean"
+                          },
+                          "anyoneCanAcknowledge": {
                             "type": "boolean"
                           },
                           "incidentChannelMinSeverity": {
@@ -44643,6 +45269,9 @@
                         "threadCommentSync": {
                           "type": "boolean"
                         },
+                        "anyoneCanAcknowledge": {
+                          "type": "boolean"
+                        },
                         "incidentChannelMinSeverity": {
                           "type": "string",
                           "enum": [
@@ -44988,6 +45617,10 @@
                       },
                       "threadCommentSync": {
                         "description": "slack_app: replies that linked users write in the thread of an incident card are read and stored as timeline comments. Needs the Events subscription of the Slack app. Default false.",
+                        "type": "boolean"
+                      },
+                      "anyoneCanAcknowledge": {
+                        "description": "slack_app: anyone in the channel may press Acknowledge or Resolve, also without a linked Uptimeify account. The action is recorded as the integration with source slack and the Slack user id. Escalate and comment still need a linked account. Default false.",
                         "type": "boolean"
                       },
                       "incidentChannelMinSeverity": {
@@ -45437,6 +46070,9 @@
                         "threadCommentSync": {
                           "type": "boolean"
                         },
+                        "anyoneCanAcknowledge": {
+                          "type": "boolean"
+                        },
                         "incidentChannelMinSeverity": {
                           "type": "string",
                           "enum": [
@@ -45829,6 +46465,9 @@
                           "type": "boolean"
                         },
                         "threadCommentSync": {
+                          "type": "boolean"
+                        },
+                        "anyoneCanAcknowledge": {
                           "type": "boolean"
                         },
                         "incidentChannelMinSeverity": {
@@ -46233,6 +46872,10 @@
                       },
                       "threadCommentSync": {
                         "description": "slack_app: replies that linked users write in the thread of an incident card are read and stored as timeline comments. Needs the Events subscription of the Slack app. Default false.",
+                        "type": "boolean"
+                      },
+                      "anyoneCanAcknowledge": {
+                        "description": "slack_app: anyone in the channel may press Acknowledge or Resolve, also without a linked Uptimeify account. The action is recorded as the integration with source slack and the Slack user id. Escalate and comment still need a linked account. Default false.",
                         "type": "boolean"
                       },
                       "incidentChannelMinSeverity": {
@@ -81826,6 +82469,21 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "falseAlarm",
+            "in": "query",
+            "required": false,
+            "description": "true or 1: only incidents marked as false alarm; false or 0: only incidents not marked. Default: all.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "true",
+                "false"
+              ]
+            }
           }
         ],
         "responses": {
@@ -82050,6 +82708,24 @@
                               }
                             ]
                           },
+                          "falseAlarmAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "When the incident was marked as a false alarm; null = not marked. A false alarm is hidden on status pages and does not count against uptime."
+                          },
+                          "falseAlarmReason": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
                           "website": {
                             "anyOf": [
                               {
@@ -82227,6 +82903,8 @@
                           "errorMessage",
                           "statusCode",
                           "responseTimeMs",
+                          "falseAlarmAt",
+                          "falseAlarmReason",
                           "website",
                           "monitor",
                           "customer",
@@ -82452,6 +83130,24 @@
                                   }
                                 ]
                               },
+                              "falseAlarmAt": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "When the incident was marked as a false alarm; null = not marked. A false alarm is hidden on status pages and does not count against uptime."
+                              },
+                              "falseAlarmReason": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
                               "website": {
                                 "anyOf": [
                                   {
@@ -82629,6 +83325,8 @@
                               "errorMessage",
                               "statusCode",
                               "responseTimeMs",
+                              "falseAlarmAt",
+                              "falseAlarmReason",
                               "website",
                               "monitor",
                               "customer",
@@ -83428,7 +84126,8 @@
                             {
                               "type": "null"
                             }
-                          ]
+                          ],
+                          "description": "When the incident was marked as a false alarm; null = not marked. A false alarm is hidden on status pages and does not count against uptime."
                         },
                         "falseAlarmReason": {
                           "type": [
@@ -84556,7 +85255,8 @@
                   },
                   "required": [
                     "falseAlarm"
-                  ]
+                  ],
+                  "description": "Only organization-wide users and API tokens without a customer binding: others get 403 falseAlarmCustomerScoped. A false alarm is hidden on status pages and its time counts as up."
                 }
               }
             }
@@ -92281,7 +92981,8 @@
                         {
                           "type": "null"
                         }
-                      ]
+                      ],
+                      "description": "null for roles other than admin."
                     },
                     "defaultNotificationChannels": {
                       "anyOf": [
@@ -92811,7 +93512,8 @@
                         {
                           "type": "null"
                         }
-                      ]
+                      ],
+                      "description": "null for roles other than admin."
                     },
                     "defaultNotificationChannels": {
                       "anyOf": [
@@ -103412,7 +104114,8 @@
                         {
                           "type": "null"
                         }
-                      ]
+                      ],
+                      "description": "null for roles other than admin."
                     },
                     "defaultNotificationChannels": {
                       "anyOf": [
@@ -103997,7 +104700,8 @@
                         {
                           "type": "null"
                         }
-                      ]
+                      ],
+                      "description": "null for roles other than admin."
                     },
                     "defaultNotificationChannels": {
                       "anyOf": [
@@ -105719,7 +106423,8 @@
                         {
                           "type": "null"
                         }
-                      ]
+                      ],
+                      "description": "null for roles other than admin."
                     },
                     "defaultNotificationChannels": {
                       "anyOf": [
@@ -106278,7 +106983,8 @@
                         {
                           "type": "null"
                         }
-                      ]
+                      ],
+                      "description": "null for roles other than admin."
                     },
                     "defaultNotificationChannels": {
                       "anyOf": [
