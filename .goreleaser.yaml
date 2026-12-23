@@ -130,7 +130,7 @@ winget:
       owner: Uptimeify
       name: winget-pkgs
       branch: "uptimeify-{{ .Version }}"
-      token: '{{ if isEnvSet "WINGET_TOKEN" }}{{ .Env.WINGET_TOKEN }}{{ end }}'
+      token: "{{ .Env.WINGET_TOKEN }}"
       pull_request:
         enabled: true
         base:
