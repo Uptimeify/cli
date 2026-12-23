@@ -17,9 +17,10 @@ For a tag `vX.Y.Z` the workflow publishes:
   Known limits). The archive SBOMs from syft are the SBOMs of this release.
 - build provenance attestations (GitHub, SLSA) for the files in `checksums.txt` and for the image
 - an updated cask in `Uptimeify/homebrew-tap`
+- if `WINGET_TOKEN` is set, a pull request with the new manifests in `microsoft/winget-pkgs`
 
 A tag with a suffix such as `v1.0.0-rc.1` becomes a GitHub prerelease, does not move `latest` and
-is not pushed to the tap.
+is not pushed to the tap or to winget.
 
 ## Preconditions
 
@@ -103,9 +104,14 @@ Do these in this order. Each step assumes the earlier ones.
    (base64 of the Developer ID Application `.p12`), `MACOS_SIGN_PASSWORD`, `MACOS_NOTARY_KEY`
    (base64 of the App Store Connect API key `.p8`), `MACOS_NOTARY_KEY_ID`, `MACOS_NOTARY_ISSUER_ID`.
    An Apple Developer account is required for those.
-6. Let the CI job `release-chain` run once on a pull request, then add it as a required check next to
+6. Optional, for winget: fork `microsoft/winget-pkgs` to `Uptimeify/winget-pkgs` and store
+   `WINGET_TOKEN` in the `release` environment. A fine-grained token cannot open a pull request in a
+   repository of another owner, so this has to be a classic token with the scope `public_repo` only,
+   best from a separate machine account, with an expiry. That account also has to accept the Microsoft
+   CLA on the first pull request. Without the secret the winget step is skipped.
+7. Let the CI job `release-chain` run once on a pull request, then add it as a required check next to
    `checks` (branch protection or ruleset for `main`).
-7. First tag as a prerelease, `v0.1.0-rc.1`. Run every command under "Verifying a release" against it.
+8. First tag as a prerelease, `v0.1.0-rc.1`. Run every command under "Verifying a release" against it.
    After the first image push, set the GHCR package `cli` to public and link it to the repository (a
    new package starts private). Only then cut the stable tag.
    The stable tag may sit on the same commit as an rc tag: the workflow passes the pushed tag to

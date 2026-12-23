@@ -109,6 +109,35 @@ homebrew_casks:
       License: MPL-2.0
       Releases are signed with Sigstore. To verify, see https://github.com/Uptimeify/cli#verifying-a-release
 
+# winget. GoReleaser pushes the manifests to our fork of microsoft/winget-pkgs and opens the pull
+# request there. Off unless WINGET_TOKEN is set, see RELEASING.md.
+winget:
+  - name: uptimeify
+    ids: [uptimeify]
+    package_identifier: Uptimeify.CLI
+    publisher: Uptimeify
+    publisher_url: https://uptimeify.io
+    publisher_support_url: https://github.com/Uptimeify/cli/issues
+    homepage: https://uptimeify.io/cli
+    short_description: Manage uptime monitors, incidents and status pages from your terminal
+    license: MPL-2.0
+    license_url: https://github.com/Uptimeify/cli/blob/main/LICENSE
+    release_notes_url: "https://github.com/Uptimeify/cli/releases/tag/{{ .Tag }}"
+    # Not published for prerelease tags, nor while the token is missing.
+    skip_upload: '{{ if isEnvSet "WINGET_TOKEN" }}auto{{ else }}true{{ end }}'
+    commit_msg_template: "{{ .PackageIdentifier }} version {{ .Version }}"
+    repository:
+      owner: Uptimeify
+      name: winget-pkgs
+      branch: "uptimeify-{{ .Version }}"
+      token: '{{ if isEnvSet "WINGET_TOKEN" }}{{ .Env.WINGET_TOKEN }}{{ end }}'
+      pull_request:
+        enabled: true
+        base:
+          owner: microsoft
+          name: winget-pkgs
+          branch: master
+
 dockers_v2:
   - id: uptimeify
     ids: [uptimeify]
