@@ -142,6 +142,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Fine-grained PAT, only Uptimeify/homebrew-tap, contents: write.
           HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          # Optional. winget in .goreleaser.yaml stays off without it.
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
           # Optional. notarize.macos in .goreleaser.yaml stays off unless all five are set.
           MACOS_SIGN_P12: ${{ secrets.MACOS_SIGN_P12 }}
           MACOS_SIGN_PASSWORD: ${{ secrets.MACOS_SIGN_PASSWORD }}
