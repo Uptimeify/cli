@@ -57,8 +57,8 @@ approve before it starts):
 2. Sets up Go with `cache: false`: a tag run never restores a build cache that a pull request or
    branch run saved, so a poisoned cache cannot reach a signed release.
 3. Installs cosign and syft (pinned actions, pinned tool versions), sets up buildx with the BuildKit
-   image pinned by digest (`moby/buildkit:v0.35.1@sha256:baf6138e...`), logs in to GHCR with `GITHUB_TOKEN`.
-4. Installs GoReleaser with `go install github.com/goreleaser/goreleaser/v2@v2.20.3` in the runner
+   image pinned by digest (`moby/buildkit:v0.35.2@sha256:806a47f6...`), logs in to GHCR with `GITHUB_TOKEN`.
+4. Installs GoReleaser with `go install github.com/goreleaser/goreleaser/v2@v2.20.6` in the runner
    temp directory (not in the checkout), with `GOFLAGS` empty and no `GONOSUMDB`/`GONOSUMCHECK`/
    `GOPRIVATE` set, so the Go checksum database (sum.golang.org) verifies the module and the
    install fails closed. `goreleaser-action` is not used: it only warns when its own checksum or
@@ -159,7 +159,7 @@ moved, a digest cannot):
 
 The install script does the checksum check and then one signature check: `cosign verify-blob` if
 cosign is installed, else `gh attestation verify` on the archive, else it stops (override with
-`UPTIMEIFY_ALLOW_UNSIGNED=1`, checksum only). cosign `v3.1.6` is the version the release is signed
+`UPTIMEIFY_ALLOW_UNSIGNED=1`, checksum only). cosign `v3.1.7` is the version the release is signed
 and tested with; the install script prints that when a check fails.
 
 ## Yanking a bad release
@@ -177,7 +177,7 @@ Do not delete the tag and do not re-tag. Users and tools may already hold the ch
 
 ## Local dry run
 
-    (cd "$(mktemp -d)" && GOFLAGS= go install github.com/goreleaser/goreleaser/v2@v2.20.3)
+    (cd "$(mktemp -d)" && GOFLAGS= go install github.com/goreleaser/goreleaser/v2@v2.20.6)
     "$(go env GOPATH)/bin/goreleaser" check
     "$(go env GOPATH)/bin/goreleaser" release --snapshot --clean --skip=publish,sign,notarize
 
