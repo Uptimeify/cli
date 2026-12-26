@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -56,14 +56,14 @@ jobs:
           fi
       # cache: false on purpose. A tag run must never restore a Go cache that another run (a pull
       # request, a branch) saved: that is how a poisoned build cache would reach a signed release.
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           check-latest: true
           cache: false
       - run: go vet ./...
       - run: go test -race -count=1 ./...
-      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
 
   release:
     needs: verify
@@ -76,7 +76,7 @@ jobs:
       packages: write # push ghcr.io/uptimeify/cli
       attestations: write # build provenance
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -93,26 +93,26 @@ jobs:
           }
       # cache: false on purpose. A tag run must never restore a Go cache that another run (a pull
       # request, a branch) saved: that is how a poisoned build cache would reach a signed release.
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           check-latest: true
           cache: false
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: v3.1.6
+          cosign-release: v3.1.7
       - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
-          syft-version: v1.57.2
+          syft-version: v1.58.0
       - name: cosign and syft are on PATH
         run: |
           cosign version
           syft version
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
         with:
-          # The BuildKit image does the image build. Pinned by digest (moby/buildkit v0.35.1, the
+          # The BuildKit image does the image build. Pinned by digest (moby/buildkit v0.35.2, the
           # multi-arch index digest), so a moved tag cannot change the builder.
-          driver-opts: image=moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
+          driver-opts: image=moby/buildkit:v0.35.2@sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
@@ -122,7 +122,7 @@ jobs:
       # when its checksum/bundle download fails and verifies with cosign only if cosign happens
       # to be on PATH. `go install` checks the module against the Go checksum database
       # (sum.golang.org) and fails closed. Run outside the checkout so go.mod is not touched.
-      - name: install goreleaser v2.20.3 (verified by the Go checksum database)
+      - name: install goreleaser v2.20.7 (verified by the Go checksum database)
         working-directory: ${{ runner.temp }}
         env:
           GOFLAGS: ""
@@ -130,7 +130,7 @@ jobs:
           set -eu
           unset GONOSUMCHECK GONOSUMDB GOINSECURE GOPRIVATE GONOPROXY
           export GOPROXY=https://proxy.golang.org GOSUMDB=sum.golang.org
-          go install github.com/goreleaser/goreleaser/v2@v2.20.3
+          go install github.com/goreleaser/goreleaser/v2@v2.20.7
           "$(go env GOPATH)/bin/goreleaser" --version
       - name: goreleaser release
         run: '"$(go env GOPATH)/bin/goreleaser" release --clean'

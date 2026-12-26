@@ -28,7 +28,7 @@ OIDC_ISSUER="https://token.actions.githubusercontent.com"
 SIGNER_WORKFLOW="$REPO/.github/workflows/release.yml"
 # The cosign version the release workflow signs with and this script is tested against
 # (cosign-release in .github/workflows/release.yml; scripts/install_test.sh keeps them equal).
-COSIGN_TESTED="v3.1.6"
+COSIGN_TESTED="v3.1.7"
 BASE="https://github.com/$REPO/releases/download"
 
 TMP_DIR=""

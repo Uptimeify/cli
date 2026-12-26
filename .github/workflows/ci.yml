@@ -9,11 +9,11 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           check-latest: true
@@ -32,7 +32,7 @@ jobs:
           fi
       - run: go vet ./...
       - run: go test -race ./...
-      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
       - name: generated manifest is up to date
         run: |
           make generate
@@ -47,17 +47,17 @@ jobs:
   release-chain:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           check-latest: true
       - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
-          syft-version: v1.57.2
+          syft-version: v1.58.0
       - name: syft is on PATH
         run: syft version
       - name: scripts parse
@@ -66,14 +66,14 @@ jobs:
           for f in scripts/check-commit-messages.sh scripts/acceptance.sh scripts/acceptance-login.sh; do bash -n "$f"; done
       - name: shellcheck
         run: |
-          # koalaman/shellcheck v0.11.0, pinned by digest
-          sc() { docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d "$@"; }
+          # koalaman/shellcheck v0.12.0, pinned by digest
+          sc() { docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck@sha256:58f379f5dc85dd049c9795f66706745f7cf9c8638f5149f4a5b87c0d42de4149 "$@"; }
           sc -s sh scripts/install.sh scripts/install_test.sh
           sc -S warning scripts/check-commit-messages.sh scripts/acceptance.sh scripts/acceptance-login.sh
       - run: scripts/install_test.sh
       # Same install as release.yml: `go install` is verified by the Go checksum database,
       # goreleaser-action is not (it only warns when its own verification fails).
-      - name: install goreleaser v2.20.3 (verified by the Go checksum database)
+      - name: install goreleaser v2.20.7 (verified by the Go checksum database)
         working-directory: ${{ runner.temp }}
         env:
           GOFLAGS: ""
@@ -81,7 +81,7 @@ jobs:
           set -eu
           unset GONOSUMCHECK GONOSUMDB GOINSECURE GOPRIVATE GONOPROXY
           export GOPROXY=https://proxy.golang.org GOSUMDB=sum.golang.org
-          go install github.com/goreleaser/goreleaser/v2@v2.20.3
+          go install github.com/goreleaser/goreleaser/v2@v2.20.7
       - name: goreleaser check
         run: '"$(go env GOPATH)/bin/goreleaser" check'
       - name: goreleaser snapshot build

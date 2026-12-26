@@ -14,8 +14,9 @@ release is `v0.1.1` (the tag `v0.1.0` has no release).
 
     brew install --cask uptimeify/tap/uptimeify
 
-The macOS binaries are signed with a Developer ID and notarized by Apple. If Homebrew answers
-`invalid 'zap' stanza`, it is too old for the cask: run `brew update` and try again.
+macOS 13 or later is required. The macOS binaries are signed with a Developer ID and notarized by
+Apple. If Homebrew answers `invalid 'zap' stanza`, it is too old for the cask: run `brew update` and
+try again.
 
 ### Install script (Linux and macOS)
 
@@ -48,7 +49,7 @@ and CA certificates. To run exactly the image you verified, run it by digest (se
 
 ### Build from source
 
-Go is required.
+Go 1.27 or later is required.
 
     make build
 

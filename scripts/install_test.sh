@@ -186,7 +186,7 @@ fi
 if run cosignfail 1 FAKE_COSIGN_RC=1; then
   check "cosign failure: says so" said "cosign could not verify"
   check "cosign failure: shows the tool's own error" said "cosign stub: verification failed"
-  check "cosign failure: names the tested cosign version" said "tested with cosign v3.1.6"
+  check "cosign failure: names the tested cosign version" said "tested with cosign v3.1.7"
   check "cosign failure: nothing installed" sh -c "! [ -e '$work/bin-cosignfail/uptimeify' ]"
 fi
 if run cosignfail2 1 FAKE_COSIGN_RC=1 UPTIMEIFY_ALLOW_UNSIGNED=1; then
