@@ -58,7 +58,7 @@ approve before it starts):
    branch run saved, so a poisoned cache cannot reach a signed release.
 3. Installs cosign and syft (pinned actions, pinned tool versions), sets up buildx with the BuildKit
    image pinned by digest (`moby/buildkit:v0.35.2@sha256:806a47f6...`), logs in to GHCR with `GITHUB_TOKEN`.
-4. Installs GoReleaser with `go install github.com/goreleaser/goreleaser/v2@v2.20.6` in the runner
+4. Installs GoReleaser with `go install github.com/goreleaser/goreleaser/v2@v2.20.7` in the runner
    temp directory (not in the checkout), with `GOFLAGS` empty and no `GONOSUMDB`/`GONOSUMCHECK`/
    `GOPRIVATE` set, so the Go checksum database (sum.golang.org) verifies the module and the
    install fails closed. `goreleaser-action` is not used: it only warns when its own checksum or
@@ -177,7 +177,7 @@ Do not delete the tag and do not re-tag. Users and tools may already hold the ch
 
 ## Local dry run
 
-    (cd "$(mktemp -d)" && GOFLAGS= go install github.com/goreleaser/goreleaser/v2@v2.20.6)
+    (cd "$(mktemp -d)" && GOFLAGS= go install github.com/goreleaser/goreleaser/v2@v2.20.7)
     "$(go env GOPATH)/bin/goreleaser" check
     "$(go env GOPATH)/bin/goreleaser" release --snapshot --clean --skip=publish,sign,notarize
 

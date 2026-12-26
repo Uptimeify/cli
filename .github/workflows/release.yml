@@ -122,17 +122,15 @@ jobs:
       # when its checksum/bundle download fails and verifies with cosign only if cosign happens
       # to be on PATH. `go install` checks the module against the Go checksum database
       # (sum.golang.org) and fails closed. Run outside the checkout so go.mod is not touched.
-      - name: install goreleaser v2.20.6 (verified by the Go checksum database)
+      - name: install goreleaser v2.20.7 (verified by the Go checksum database)
         working-directory: ${{ runner.temp }}
         env:
           GOFLAGS: ""
-          # setup-go sets GOTOOLCHAIN=local, GoReleaser needs a newer Go than go.mod states.
-          GOTOOLCHAIN: auto
         run: |
           set -eu
           unset GONOSUMCHECK GONOSUMDB GOINSECURE GOPRIVATE GONOPROXY
           export GOPROXY=https://proxy.golang.org GOSUMDB=sum.golang.org
-          go install github.com/goreleaser/goreleaser/v2@v2.20.6
+          go install github.com/goreleaser/goreleaser/v2@v2.20.7
           "$(go env GOPATH)/bin/goreleaser" --version
       - name: goreleaser release
         run: '"$(go env GOPATH)/bin/goreleaser" release --clean'
